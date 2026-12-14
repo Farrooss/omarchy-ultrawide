@@ -60,6 +60,31 @@ It doesn't change any of your other files. Because it loads last, its settings
 win over your `looknfeel.lua` and `bindings.lua`. Running it again just updates
 the two files.
 
+### Manual install
+
+No script needed. Download the two files into `~/.config/hypr/`:
+
+```bash
+cd ~/.config/hypr
+curl -O https://raw.githubusercontent.com/Farrooss/omarchy-ultrawide/main/hypr/ultrawide.lua
+curl -O https://raw.githubusercontent.com/Farrooss/omarchy-ultrawide/main/hypr/ultrawide-center.lua
+```
+
+Then add these two lines to the end of `~/.config/hypr/hyprland.lua`:
+
+```lua
+require("hypr.ultrawide")
+require("hypr.ultrawide-center")
+```
+
+Hyprland reloads when you save. To undo it, delete the two lines.
+
+**Only want some of it?** Copy just those lines from `ultrawide.lua` into your
+own `looknfeel.lua` or `bindings.lua`. For example, the `explicit_column_widths`
+setting plus the `SUPER + R` line gives you width cycling and nothing else. The
+centering of one or two windows is the only part that needs its own file
+(`ultrawide-center.lua`, loaded with its `require` line).
+
 ## Change it
 
 Edit `~/.config/hypr/ultrawide.lua`. Hyprland reloads when you save it.
@@ -82,6 +107,8 @@ at the top of `~/.config/hypr/ultrawide-center.lua`.
 
 This takes the lines back out of `hyprland.lua`, deletes the two files and reloads
 Hyprland, which gives you Omarchy's defaults again.
+
+Installed by hand? Delete the two `require` lines, and the two files if you like.
 
 ## License
 
